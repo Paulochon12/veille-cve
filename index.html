@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Veille CVE ANSSI</title>
+  <!-- Librairie plotly (graphiques interactifs), téléchargée depuis internet -->
+  <script src="https://cdn.plot.ly/plotly-4.1.1.min.js" charset="utf-8"></script>
+  <style>
+    /* Mise en forme de toutes les pages (CSS) */
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #263238; }
+    header { background: #263238; color: white; padding: 16px 32px; }
+    header a { color: white; text-decoration: none; }
+    main { padding: 24px 32px; }
+    .cartes { display: flex; gap: 16px; margin-bottom: 24px; }
+    .carte { background: white; border-radius: 8px; padding: 16px; flex: 1;
+             box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .carte .nombre { font-size: 32px; font-weight: bold; }
+    .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bloc { background: white; border-radius: 8px; padding: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    table { border-collapse: collapse; width: 100%; background: white; }
+    th, td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #37474f; color: white; }
+    .badge { color: white; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+    .CRITICAL { background: #e53935; } .HIGH { background: #fb8c00; }
+    .MEDIUM { background: #ffb300; } .LOW { background: #4caf50; }
+    form { background: white; padding: 12px; border-radius: 8px; margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><a href="/">🛡️ Veille des vulnérabilités ANSSI</a></h1>
+    <p>Avis et alertes du CERT-FR enrichis avec MITRE (CVSS, CWE) et FIRST (EPSS)</p>
+  </header>
+  <main>
+    
+<!-- Version statique (sans filtres) publiée en ligne : générée par generer_vitrine.py -->
+<p>Mise à jour : 16/12/2026 15:00 · Données : flux RSS du CERT-FR (ANSSI), API MITRE et FIRST (EPSS).</p>
+
+<div class="cartes">
+  <div class="carte"><div class="nombre">73</div>bulletins ANSSI</div>
+  <div class="carte"><div class="nombre">152</div>CVE différentes</div>
+  <div class="carte"><div class="nombre">54</div>CVE critiques</div>
+  <div class="carte"><div class="nombre">46</div>CVE avec EPSS ≥ 0,5</div>
+</div>
+
+<div class="grille">
+  <div class="bloc"><div style="height:100%; width:100%;">                            <div id="e1bd5876-6ecc-4b87-adc5-b385ad12afe6" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("e1bd5876-6ecc-4b87-adc5-b385ad12afe6")) {                    Plotly.newPlot(                        "e1bd5876-6ecc-4b87-adc5-b385ad12afe6",                        [{"customdata":[["CRITICAL"],["HIGH"],["MEDIUM"],["Non disponible"],["LOW"]],"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"hole":0.4,"hovertemplate":"gravite=%{customdata[0]}\u003cbr\u003enombre=%{value}\u003cextra\u003e\u003c\u002fextra\u003e","labels":["CRITICAL","HIGH","MEDIUM","Non disponible","LOW"],"legendgroup":"","marker":{"colors":["#e53935","#fb8c00","#ffb300","#9e9e9e","#4caf50"]},"name":"","showlegend":true,"values":{"dtype":"i1","bdata":"Ni8gEQI="},"type":"pie"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"legend":{"tracegroupgap":0},"title":{"text":"R\u00e9partition des CVE par gravit\u00e9"}},                        {"responsive": true}                    )                };            </script>        </div></div>
+  <div class="bloc"><div style="height:100%; width:100%;">                            <div id="81f8c61f-8c98-40f2-ad7e-07785c72e1da" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("81f8c61f-8c98-40f2-ad7e-07785c72e1da")) {                    Plotly.newPlot(                        "81f8c61f-8c98-40f2-ad7e-07785c72e1da",                        [{"hovertemplate":"nombre=%{x}\u003cbr\u003eediteur=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"h","showlegend":false,"textposition":"auto","x":{"dtype":"i1","bdata":"HRALCwYGBQUFBA=="},"xaxis":"x","y":["Microsoft","Ivanti","Fortinet","Linux","Mitel","F5","Palo Alto Networks","Cisco","SonicWall","Xen"],"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"nombre"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"editeur"},"categoryorder":"total ascending"},"legend":{"tracegroupgap":0},"title":{"text":"Top 10 des \u00e9diteurs les plus touch\u00e9s"},"barmode":"relative"},                        {"responsive": true}                    )                };            </script>        </div></div>
+  <div class="bloc"><div style="height:100%; width:100%;">                            <div id="58cddbaf-1040-4e90-8241-87e3adb6ee83" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("58cddbaf-1040-4e90-8241-87e3adb6ee83")) {                    Plotly.newPlot(                        "58cddbaf-1040-4e90-8241-87e3adb6ee83",                        [{"customdata":[["Mitel","OpenScape 4000"],["Mitel","OpenScape 4000"],["Mitel","OpenScape 4000"],["Microsoft","Microsoft Exchange Server Subscription Edition CU1"],["Adobe","ColdFusion 2025"],["Adobe","ColdFusion 2025"],["Adobe","ColdFusion 2025"],["Ivanti","IT Service Management"],["Fortinet","FortiWeb"],["Fortinet","FortiAnalyzer"],["Microsoft","Microsoft .NET Framework 3.5"],["Citrix","NetScaler SVM"],["Citrix","NetScaler ADC"],["Citrix","NetScaler ADC"],["Linux","Linux"],["DALIBO","PostgreSQL Anonymizer"],["Microsoft","Microsoft Teams SDK"],["Linux","Linux"],["Ivanti","CSA (Cloud Services Appliance)"],["Fortinet","FortiManager"],["Palo Alto Networks","Cloud NGFW"],["Ivanti","Connect Secure"],["Fortinet","FortiOS"],["Ivanti","Connect Secure"],["Fortinet","FortiProxy"],["Fortinet","FortiOS-6K7K"],["Fortinet","FortiOS"],["SAP_SE","SAP NetWeaver (Visual Composer development server)"],["Fortinet","FortiNDR"],["Roundcube","Webmail"],["NetScaler","ADC"],["NetScaler","ADC"],["Microsoft","Microsoft SharePoint Enterprise Server 2016"],["SonicWall","SonicOS"],["NetScaler","ADC"],["Cisco","Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"],["Meta","react-server-dom-webpack"],["Ivanti","Endpoint Manager Mobile"],["Ivanti","Endpoint Manager Mobile"],["Cisco","Cisco Catalyst SD-WAN Manager"],["F5","BIG-IP"],["SonicWall","SMA1000"],["WordPress","WordPress"],["Microsoft","Microsoft SharePoint Enterprise Server 2016"],["Microsoft","Microsoft SharePoint Enterprise Server 2016"],["SonicWall","SMA1000"],["Metabase","Metabase"],["Citrix NetScaler","ADC"],["Citrix NetScaler","ADC"],["PHP Group","PHP"],["PHP Group","PHP"],["PHP Group","PHP"],["Mitel","MiCollab"],["Microsoft","Microsoft Exchange Server Subscription Edition RTM"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003ebase_severity=CRITICAL\u003cbr\u003ecvss=%{x}\u003cbr\u003eepss=%{y}\u003cbr\u003eediteur=%{customdata[0]}\u003cbr\u003eproduit=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["CVE-2026-137721","CVE-2026-137723","CVE-2026-137724","CVE-2026-118158","CVE-2026-130526","CVE-2026-136785","CVE-2026-136790","CVE-2026-126124","CVE-2026-142383","CVE-2026-147577","CVE-2026-142748","CVE-2026-141110","CVE-2026-141111","CVE-2026-141112","CVE-2025-38264","CVE-2026-136494","CVE-2026-139933","CVE-2025-68192","CVE-2024-8963","CVE-2024-47575","CVE-2024-0012","CVE-2025-0282","CVE-2024-55591","CVE-2025-22457","CVE-2022-42475","CVE-2023-27997","CVE-2024-21762","CVE-2025-31324","CVE-2025-32756","CVE-2025-49113","CVE-2025-5777","CVE-2025-6543","CVE-2025-53770","CVE-2024-40766","CVE-2025-7775","CVE-2025-20333","CVE-2025-55182","CVE-2026-1281","CVE-2026-1340","CVE-2026-20127","CVE-2025-53521","CVE-2026-15409","CVE-2026-63030","CVE-2026-50522","CVE-2026-58644","CVE-2026-83548","CVE-2026-72898","CVE-2026-88771","CVE-2026-88772","CVE-2026-109618","CVE-2026-109619","CVE-2026-115560","CVE-2026-133303","CVE-2026-145693"],"legendgroup":"CRITICAL","marker":{"color":"#e53935","symbol":"circle"},"mode":"markers","name":"CRITICAL","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAAAAJEAzMzMzMzMjQAAAAAAAACRAmpmZmZmZI0AAAAAAAAAkQAAAAAAAACJAAAAAAAAAIkAAAAAAAAAkQJqZmZmZmSNAMzMzMzMzI0CamZmZmZkjQM3MzMzMzCJAmpmZmZmZIkCamZmZmZkiQJqZmZmZmSNAzczMzMzMI0AzMzMzMzMiQJqZmZmZmSNAzczMzMzMIkCamZmZmZkjQJqZmZmZmSJAAAAAAAAAIkAzMzMzMzMjQAAAAAAAACJAmpmZmZmZIkBmZmZmZmYiQDMzMzMzMyNAAAAAAAAAJEAzMzMzMzMjQM3MzMzMzCNAmpmZmZmZIkBmZmZmZmYiQJqZmZmZmSNAmpmZmZmZIkBmZmZmZmYiQM3MzMzMzCNAAAAAAAAAJECamZmZmZkjQJqZmZmZmSNAAAAAAAAAJECamZmZmZkjQAAAAAAAACRAmpmZmZmZI0CamZmZmZkjQJqZmZmZmSNAAAAAAAAAJEAAAAAAAAAkQAAAAAAAACNAAAAAAAAAI0BmZmZmZmYiQGZmZmZmZiJAZmZmZmZmIkAAAAAAAAAiQJqZmZmZmSJA"},"xaxis":"x","y":{"dtype":"f8","bdata":"hhvw+WGEoD+8s3bbheaaP67YX3ZPHnY\u002fr5RliGNdrD96whIPKJuSP530vvG1Z4Y\u002fDAdCsoAJjD+lTkATYcOjP2MoJ9pVSJk\u002f6DBfXoB9pD\u002fluFM6WP\u002fvP5PjTulg\u002fX8\u002fxf6ye\u002fKwgD\u002fnUlxV9l2BP0TdByC1iXM\u002fHhZqTfOOgz9dv2A3bFuEP0YldQKaCHs\u002fkiIyrOKN7z8U7Sqk\u002fKTuP1FOtKuQ8u8\u002fPE7RkVz+7z+l942vPbPuPx\u002fXhopx\u002fu8\u002fvJaQD3o27z\u002fD9Shcj8LrP2B2Tx4Waus\u002fhlW8kXnk7z9ZwARu3c3TPzpAMEeP3+8\u002ftkqwOJz57z9r1EM0uoO4Px13Sgfr\u002f+8\u002fsb\u002fsnjwszD8oLPGAsinPP6pgVFInoOc\u002fCyk\u002fqfbp7z+GcqJdhZTvP\u002ftcbcX+su8\u002fXOZ0WUxs7T+dgCbChqeXP\u002fYLdsO2Re0\u002fkq6ZfLPN7j96cHfWbrvvP8b5m1CIgOM\u002fUKp9Oh4z6T+jHqLRHcTvP5vJN9vcmOo\u002fHF97ZkmA6D8dd0oH6\u002f\u002fvPx13Sgfr\u002f+8\u002f3\u002f3xXrUy7D8ychb2tMOPP8RCrWnecc4\u002f"},"yaxis":"y","type":"scatter"},{"customdata":[["Microsoft","Windows 10 Version 1607"],["Microsoft","Windows 10 Version 1607"],["Microsoft","Azure CycleCloud 8.9.2"],["Microsoft","Azure Functions"],["Microsoft","dotnet-debug"],["nodejs","node"],["nodejs","node"],["curl","curl"],["Apache Software Foundation","Apache HTTP Server"],["Apache Software Foundation","Apache HTTP Server"],["Palo Alto Networks","Idira PAM Self-Hosted"],["Palo Alto Networks","Idira Secrets Manager"],["Palo Alto Networks","Idira PAM Self-Hosted"],["Cisco","Cisco Secure Email"],["MongoDB","MongoDB Server"],["MongoDB","MongoDB Server"],["PaperCut","Print Deploy"],["Samba","Samba"],["DALIBO","PostgreSQL Anonymizer"],["DALIBO","PostgreSQL Anonymizer"],["AMD","AMD EPYC\u2122 7003 Series Processors"],[null,null],["Linux","Linux"],["Ivanti","CSA (Cloud Services Appliance)"],["Palo Alto Networks","Cloud NGFW"],["Ivanti","Endpoint Manager Mobile"],["Microsoft","Microsoft SharePoint Enterprise Server 2016"],["Cisco","Cisco Secure Firewall Adaptive Security Appliance (ASA) Software"],["WordPress","WordPress"],["Ivanti","Connect Secure"],["Mitel","MiCollab"],["Mitel","MiCollab"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003ebase_severity=MEDIUM\u003cbr\u003ecvss=%{x}\u003cbr\u003eepss=%{y}\u003cbr\u003eediteur=%{customdata[0]}\u003cbr\u003eproduit=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["CVE-2026-105550","CVE-2026-105576","CVE-2026-120781","CVE-2026-124112","CVE-2026-118738","CVE-2026-106072","CVE-2026-123867","CVE-2024-8096","CVE-2026-106165","CVE-2026-121991","CVE-2026-0332","CVE-2026-0333","CVE-2026-0334","CVE-2026-131530","CVE-2026-141604","CVE-2026-141605","CVE-2026-11953","CVE-2026-120378","CVE-2026-136492","CVE-2026-136493","CVE-2024-21963","CVE-2025-59362","CVE-2025-21737","CVE-2024-9379","CVE-2024-9474","CVE-2025-4427","CVE-2025-53771","CVE-2025-20362","CVE-2026-60137","CVE-2026-118527","CVE-2026-133275","CVE-2026-133311"],"legendgroup":"MEDIUM","marker":{"color":"#ffb300","symbol":"circle"},"mode":"markers","name":"MEDIUM","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"zczMzMzMEkDNzMzMzMwSQAAAAAAAABpAmpmZmZmZF0DNzMzMzMwSQM3MzMzMzBpAzczMzMzMEEAAAAAAAAAaQJqZmZmZmRdAMzMzMzMzFUDNzMzMzMwUQM3MzMzMzBRAzczMzMzMFEAAAAAAAAAaQAAAAAAAABpAAAAAAAAAGkCamZmZmZkVQJqZmZmZmRNAAAAAAAAAGkAzMzMzMzMbQAAAAAAAABhAAAAAAAAAEEAAAAAAAAAWQAAAAAAAABpAmpmZmZmZG0AzMzMzMzMVQAAAAAAAABpAAAAAAAAAGkCamZmZmZkXQDMzMzMzMxFAMzMzMzMzFUCamZmZmZkXQA=="},"xaxis":"x","y":{"dtype":"f8","bdata":"kst\u002fSL99bT8FwHgGDf1jP\u002fyp8dJNYoA\u002ffERMiSR6eT9UqdkDrcBwP4bmOo20VI4\u002f2LYos0EmaT96cHfWbruAP6p9Oh4zUHk\u002fqcE0DB8Rgz+GcqJdhZR\u002fP7\u002fUz5uKVGg\u002f0NA\u002fwcWKaj\u002fUYBqGj4i5Pyv7rgj+t3I\u002f9dvXgXNGdD9xAz4\u002fjBCOP8xdS8gHPYs\u002f6ZrJN9vceD8WpBmLprNzPwggtYmT+20\u002fpKoJou4DcD8VjErqBDRhP+c1donqreE\u002fGhcOhGQB7j8n9zsUBfrvP\u002fT4vU1\u002f9u8\u002fqBjnb0Ih7D8vhnKiXYXsPy\u002fAPjp15bM\u002fyol2FVJ+gj+Zgcr49xmHPw=="},"yaxis":"y","type":"scatter"},{"customdata":[["Microsoft","Windows 10 Version 1607"],["Microsoft","Windows 10 Version 1809"],["Microsoft","Azure CycleCloud 8.9.2"],["Microsoft","Microsoft Exchange Server Subscription Edition CU1"],["Ivanti","IT Service Management"],["Ivanti","IT Service Management"],["nodejs","node"],["Oracle Corporation","Oracle Java SE"],["Microsoft","Microsoft 365 Apps for Enterprise"],["Microsoft","Windows 11 Version 24H2"],["Microsoft","Windows 10 Version 1607"],["Microsoft","Windows 10 Version 1607"],["Microsoft","Linux"],["Microsoft","msquic.openssl"],["Microsoft","Microsoft Defender for Identity"],["F5","NGINX Gateway Fabric"],["F5","NGINX Gateway Fabric"],["F5","NGINX Gateway Fabric"],["PaperCut","PaperCut NG\u002fMF"],["PaperCut","Print Provider"],["Fortinet","FortiMail"],["Fortinet","FortiMail"],["Microsoft","Microsoft Visual Studio 2017 version 15.9"],["Linux","Linux"],["Linux","Linux"],["Samba","Samba"],["Samba","Samba"],["Linux","Linux"],["Linux","Linux"],["Linux","Linux"],["Ivanti","CSA (Cloud Services Appliance)"],["Fortinet","FortiManager"],["Ivanti","Connect Secure"],["Ivanti","Endpoint Manager Mobile"],["Cisco","Cisco Catalyst SD-WAN"],["Microsoft","Microsoft Exchange Server 2016 Cumulative Update 23"],["SonicWall","SMA1000"],["SonicWall","SMA1000"],["NetScaler","ADC"],["Ivanti","Connect Secure"],["Ivanti","Connect Secure"],["OpenBSD","OpenSSH"],["F5","NGINX Plus"],["F5","NGINX Open Source"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003ebase_severity=HIGH\u003cbr\u003ecvss=%{x}\u003cbr\u003eepss=%{y}\u003cbr\u003eediteur=%{customdata[0]}\u003cbr\u003eproduit=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["CVE-2026-105555","CVE-2026-145705","CVE-2026-121666","CVE-2026-118155","CVE-2026-126125","CVE-2026-126126","CVE-2026-123865","CVE-2026-114938","CVE-2026-131661","CVE-2026-103566","CVE-2026-122202","CVE-2026-125516","CVE-2026-122185","CVE-2026-122187","CVE-2026-125568","CVE-2026-129557","CVE-2026-133570","CVE-2026-136269","CVE-2026-101119","CVE-2026-11955","CVE-2026-142384","CVE-2026-142385","CVE-2026-105519","CVE-2024-26690","CVE-2024-27005","CVE-2026-110538","CVE-2026-120972","CVE-2022-49385","CVE-2025-39930","CVE-2022-49022","CVE-2024-8190","CVE-2024-50566","CVE-2025-0283","CVE-2025-4428","CVE-2022-20775","CVE-2026-42897","CVE-2026-15410","CVE-2026-83549","CVE-2026-88779","CVE-2026-104935","CVE-2026-111357","CVE-2026-123158","CVE-2026-123007","CVE-2026-123633"],"legendgroup":"HIGH","marker":{"color":"#fb8c00","symbol":"circle"},"mode":"markers","name":"HIGH","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"AAAAAAAAHEAAAAAAAAAeQDMzMzMzMyBAmpmZmZmZIUCamZmZmZkhQJqZmZmZmSFAAAAAAAAAHkAzMzMzMzMgQJqZmZmZmSFAZmZmZmZmIEAAAAAAAAAeQDMzMzMzMx9AmpmZmZmZHUCamZmZmZkdQDMzMzMzMyFAmpmZmZmZIUCamZmZmZkhQDMzMzMzMyBAAAAAAAAAHkBmZmZmZmYhQM3MzMzMzB5AMzMzMzMzHUAzMzMzMzMgQAAAAAAAAB5AMzMzMzMzH0CamZmZmZkhQJqZmZmZmSBAMzMzMzMzH0DNzMzMzMwgQDMzMzMzMyBAzczMzMzMHEDNzMzMzMwcQAAAAAAAABxAzczMzMzMHEAzMzMzMzMfQDMzMzMzMyBAzczMzMzMHEAzMzMzMzMfQGZmZmZmZiFAMzMzMzMzIUAAAAAAAAAcQDMzMzMzMyBAMzMzMzMzIEAzMzMzMzMgQA=="},"xaxis":"x","y":{"dtype":"f8","bdata":"rthfdk8eZj8xsfm4NlTnP9wpHaz\u002fc4g\u002fGoums5PBgT\u002fU8ZiByviXPwN9Ik+Srpk\u002fbOwS1VsDiz\u002fYDdsWZTbnP+mayTfb3Hg\u002f7j1cctwpbT+C597DJceNP8jqVs9J72s\u002fgc8PI4RHez+Bzw8jhEd7PxTtKqT8pIo\u002fTzv8NVmjfj9mMbH5uDaEP3npJjEIrHw\u002fHXdKB+v\u002ffD\u002fBi76CNGORP01nJ4Oj5IU\u002fvYxiuaXVgD8WNZiG4SPsP0Deq1Ym\u002fII\u002fXaeRlsrbYT8ao3VUNUGEP6BP5EnSNYM\u002fVvFG5pE\u002faD84hCo1e6BlP5qxaDo7GWw\u002faW\u002fwhclU7D8G2EenrnyGPw5KmGn7V8Y\u002fU5EKYwtB7D8ErcCQ1a2+Pzz3Hi457uY\u002ffqmfNxWp6j8bTMPwETHkP2whyEEJM70\u002fCks8oGzK7T\u002fsaYe\u002fJmuEPwN9Ik+Sruw\u002fGXPXEvJB3z8FFytqMA3PPw=="},"yaxis":"y","type":"scatter"},{"customdata":[["Apache Software Foundation","Apache HTTP Server"],["MongoDB","MongoDB Server"]],"hovertemplate":"\u003cb\u003e%{hovertext}\u003c\u002fb\u003e\u003cbr\u003e\u003cbr\u003ebase_severity=LOW\u003cbr\u003ecvss=%{x}\u003cbr\u003eepss=%{y}\u003cbr\u003eediteur=%{customdata[0]}\u003cbr\u003eproduit=%{customdata[1]}\u003cextra\u003e\u003c\u002fextra\u003e","hovertext":["CVE-2026-128881","CVE-2026-141606"],"legendgroup":"LOW","marker":{"color":"#4caf50","symbol":"circle"},"mode":"markers","name":"LOW","orientation":"v","showlegend":true,"x":{"dtype":"f8","bdata":"mpmZmZmZDUCamZmZmZkFQA=="},"xaxis":"x","y":{"dtype":"f8","bdata":"KLhYUYNpeD8uc7osJjZvPw=="},"yaxis":"y","type":"scatter"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"cvss"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"epss"}},"legend":{"title":{"text":"base_severity"},"tracegroupgap":0},"title":{"text":"EPSS en fonction du CVSS (survoler un point pour voir la CVE)"}},                        {"responsive": true}                    )                };            </script>        </div></div>
+  <div class="bloc"><div style="height:100%; width:100%;">                            <div id="794959f7-62fc-4bdb-a00d-7462fb24e5c1" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("794959f7-62fc-4bdb-a00d-7462fb24e5c1")) {                    Plotly.newPlot(                        "794959f7-62fc-4bdb-a00d-7462fb24e5c1",                        [{"hovertemplate":"mois=%{x}\u003cbr\u003enombre=%{y}\u003cextra\u003e\u003c\u002fextra\u003e","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","orientation":"v","showlegend":false,"textposition":"auto","x":["2024-10","2024-11","2025-01","2025-04","2025-05","2025-06","2025-07","2025-08","2025-09","2025-12","2026-01","2026-02","2026-03","2026-05","2026-07","2026-09","2026-10","2026-11","2026-12"],"xaxis":"x","y":{"dtype":"i1","bdata":"BQIDBQMBBAICAgICAQEGBgYGXQ=="},"yaxis":"y","type":"bar"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"mois"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"nombre"}},"legend":{"tracegroupgap":0},"title":{"text":"Nombre de CVE publi\u00e9es par mois"},"barmode":"relative"},                        {"responsive": true}                    )                };            </script>        </div></div>
+</div>
+
+<h2>🎯 CVE à corriger en priorité (EPSS le plus élevé)</h2>
+<table>
+  <tr><th>CVE</th><th>Gravité</th><th>CVSS</th><th>EPSS</th><th>Produit</th><th>Type</th><th>Bulletin</th></tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-53770" target="_blank">CVE-2025-53770</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>1,000</td>
+    <td>Microsoft Microsoft SharePoint Enterprise Server 2016</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-010/" target="_blank">CERTFR-2025-ALE-010</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-109618" target="_blank">CVE-2026-109618</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,2</td>
+    <td>1,000</td>
+    <td>PHP Group PHP</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank">CERTFR-2026-ALE-014</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-109619" target="_blank">CVE-2026-109619</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,2</td>
+    <td>1,000</td>
+    <td>PHP Group PHP</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-014/" target="_blank">CERTFR-2026-ALE-014</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-142748" target="_blank">CVE-2026-142748</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>1,000</td>
+    <td>Microsoft Microsoft .NET Framework 3.5</td>
+    <td>Avis</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/avis/CERTFR-2026-AVI-1723/" target="_blank">CERTFR-2026-AVI-1723</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-22457" target="_blank">CVE-2025-22457</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,0</td>
+    <td>1,000</td>
+    <td>Ivanti Connect Secure</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-003/" target="_blank">CERTFR-2025-ALE-003</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-0282" target="_blank">CVE-2025-0282</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,0</td>
+    <td>1,000</td>
+    <td>Ivanti Connect Secure</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-001/" target="_blank">CERTFR-2025-ALE-001</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-4427" target="_blank">CVE-2025-4427</a></td>
+    <td><span class="badge MEDIUM">MEDIUM</span></td>
+    <td>5,3</td>
+    <td>0,999</td>
+    <td>Ivanti Endpoint Manager Mobile</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-007/" target="_blank">CERTFR-2025-ALE-007</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-5777" target="_blank">CVE-2025-5777</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,3</td>
+    <td>0,999</td>
+    <td>NetScaler ADC</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-009/" target="_blank">CERTFR-2025-ALE-009</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-53771" target="_blank">CVE-2025-53771</a></td>
+    <td><span class="badge MEDIUM">MEDIUM</span></td>
+    <td>6,5</td>
+    <td>0,999</td>
+    <td>Microsoft Microsoft SharePoint Enterprise Server 2016</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-010/" target="_blank">CERTFR-2025-ALE-010</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-0012" target="_blank">CVE-2024-0012</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,3</td>
+    <td>0,998</td>
+    <td>Palo Alto Networks Cloud NGFW</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-015/" target="_blank">CERTFR-2024-ALE-015</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-55182" target="_blank">CVE-2025-55182</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>10,0</td>
+    <td>0,997</td>
+    <td>Meta react-server-dom-webpack</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-014/" target="_blank">CERTFR-2025-ALE-014</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-31324" target="_blank">CVE-2025-31324</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>10,0</td>
+    <td>0,997</td>
+    <td>SAP_SE SAP NetWeaver (Visual Composer development server)</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-005/" target="_blank">CERTFR-2025-ALE-005</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-49113" target="_blank">CVE-2025-49113</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,9</td>
+    <td>0,996</td>
+    <td>Roundcube Webmail</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-008/" target="_blank">CERTFR-2025-ALE-008</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-72898" target="_blank">CVE-2026-72898</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>10,0</td>
+    <td>0,993</td>
+    <td>Metabase Metabase</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-010/" target="_blank">CERTFR-2026-ALE-010</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-50522" target="_blank">CVE-2026-50522</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>0,992</td>
+    <td>Microsoft Microsoft SharePoint Enterprise Server 2016</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-008/" target="_blank">CERTFR-2026-ALE-008</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-1340" target="_blank">CVE-2026-1340</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>0,991</td>
+    <td>Ivanti Endpoint Manager Mobile</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-001/" target="_blank">CERTFR-2026-ALE-001</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-1281" target="_blank">CVE-2026-1281</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>0,987</td>
+    <td>Ivanti Endpoint Manager Mobile</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-001/" target="_blank">CERTFR-2026-ALE-001</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-8963" target="_blank">CVE-2024-8963</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,4</td>
+    <td>0,986</td>
+    <td>Ivanti CSA (Cloud Services Appliance)</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-013/" target="_blank">CERTFR-2024-ALE-013</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2022-42475" target="_blank">CVE-2022-42475</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,3</td>
+    <td>0,975</td>
+    <td>Fortinet FortiProxy</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-004/" target="_blank">CERTFR-2025-ALE-004</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-63030" target="_blank">CVE-2026-63030</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>0,963</td>
+    <td>WordPress WordPress</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-007/" target="_blank">CERTFR-2026-ALE-007</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-55591" target="_blank">CVE-2024-55591</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,6</td>
+    <td>0,959</td>
+    <td>Fortinet FortiOS</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-002/" target="_blank">CERTFR-2025-ALE-002</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-47575" target="_blank">CVE-2024-47575</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>9,8</td>
+    <td>0,958</td>
+    <td>Fortinet FortiManager</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-014/" target="_blank">CERTFR-2024-ALE-014</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-9474" target="_blank">CVE-2024-9474</a></td>
+    <td><span class="badge MEDIUM">MEDIUM</span></td>
+    <td>6,9</td>
+    <td>0,938</td>
+    <td>Palo Alto Networks Cloud NGFW</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-015/" target="_blank">CERTFR-2024-ALE-015</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-104935" target="_blank">CVE-2026-104935</a></td>
+    <td><span class="badge HIGH">HIGH</span></td>
+    <td>8,6</td>
+    <td>0,931</td>
+    <td>Ivanti Connect Secure</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-013/" target="_blank">CERTFR-2026-ALE-013</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-20127" target="_blank">CVE-2026-20127</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>10,0</td>
+    <td>0,919</td>
+    <td>Cisco Cisco Catalyst SD-WAN Manager</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-002/" target="_blank">CERTFR-2026-ALE-002</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-15409" target="_blank">CVE-2026-15409</a></td>
+    <td><span class="badge CRITICAL">CRITICAL</span></td>
+    <td>10,0</td>
+    <td>0,915</td>
+    <td>SonicWall SMA1000</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-006/" target="_blank">CERTFR-2026-ALE-006</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-123158" target="_blank">CVE-2026-123158</a></td>
+    <td><span class="badge HIGH">HIGH</span></td>
+    <td>8,1</td>
+    <td>0,896</td>
+    <td>OpenBSD OpenSSH</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-015/" target="_blank">CERTFR-2026-ALE-015</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2026-60137" target="_blank">CVE-2026-60137</a></td>
+    <td><span class="badge MEDIUM">MEDIUM</span></td>
+    <td>5,9</td>
+    <td>0,891</td>
+    <td>WordPress WordPress</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2026-ALE-007/" target="_blank">CERTFR-2026-ALE-007</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2024-8190" target="_blank">CVE-2024-8190</a></td>
+    <td><span class="badge HIGH">HIGH</span></td>
+    <td>7,2</td>
+    <td>0,885</td>
+    <td>Ivanti CSA (Cloud Services Appliance)</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2024-ALE-013/" target="_blank">CERTFR-2024-ALE-013</a></td>
+  </tr>
+  
+  <tr>
+    <td><a href="https://www.cve.org/CVERecord?id=CVE-2025-4428" target="_blank">CVE-2025-4428</a></td>
+    <td><span class="badge HIGH">HIGH</span></td>
+    <td>7,2</td>
+    <td>0,883</td>
+    <td>Ivanti Endpoint Manager Mobile</td>
+    <td>Alerte</td>
+    <td><a href="https://www.cert.cyber.gouv.fr/alerte/CERTFR-2025-ALE-007/" target="_blank">CERTFR-2025-ALE-007</a></td>
+  </tr>
+  
+</table>
+
+  </main>
+</body>
+</html>
